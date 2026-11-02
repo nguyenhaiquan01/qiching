@@ -10,7 +10,6 @@ export const MENU = [
   { nhan: "64 Quẻ Kinh Dịch", duongDan: "/64-que" },
   { nhan: "Học ghi nhớ", duongDan: "/hoc-ghi-nho" },
   { nhan: "Quẻ đã lưu", duongDan: "/que-da-luu" },
-  { nhan: "Hướng dẫn", duongDan: "/huong-dan" },
   { nhan: "Bài viết", duongDan: "/bai-viet" },
   { nhan: "Giới thiệu", duongDan: "/gioi-thieu" },
 ] as const;
@@ -19,7 +18,7 @@ export const TEN_SITE = "QIChing";
 
 /** Đổi chuỗi này mỗi khi sửa template/CSS trang public: cron thấy khác bản đã ghi trong R2 sẽ tự
  * render lại mọi bài published (`renderLaiTatCa`), không phải bấm Publish lại từng bài. */
-export const PHIEN_BAN_GIAO_DIEN = "2026-11-03-stitch";
+export const PHIEN_BAN_GIAO_DIEN = "2026-11-03-bo-huong-dan";
 
 export interface ThongTinTrang {
   /** Nội dung `<title>` đầy đủ. */

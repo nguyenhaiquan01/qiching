@@ -265,18 +265,18 @@ gắn header này).
   hoạt động y như trước; `npm run build` của site chính không đổi output.
 - AC31 Không route nào trong `DANH_SACH_DUONG_DAN` bắt đầu bằng `/bai-viet` (có test chặn).
 
-## 9. Bài `/huong-dan/*` hiện có
+## 9. Bài `/huong-dan/*` cũ — ĐÃ CHUYỂN sang Bài viết (2026-11-03)
 
-6 bài hướng dẫn (`HuongDanNapGiap.tsx`…) **giữ nguyên là React component** (chủ sở hữu đã chốt
-2026-11-02):
+Quyết định ban đầu (2026-11-02) là giữ 6 bài ở dạng React component. Ngày 2026-11-03 chủ sở hữu
+đổi ý:
 
-- Chúng có tương tác/hình quẻ render bằng component (`HinhQue`, `ThuatNgu` tooltip) mà Markdown
-  không diễn tả được; ép sang Markdown là mất tính năng.
-- URL của chúng đã index; không có lý do SEO để di chuyển.
-- Article loại `guide` dùng cho hướng dẫn **mới** dạng văn bản thuần. Bài viết link sang
-  `/huong-dan/*` bằng link nội bộ thường.
-
-Xem xét lại khi Markdown có cơ chế nhúng component (shortcode, Phase 2).
+- 6 bài được nhập vào Bài viết (loại `guide`, ngày đăng 03/10/2026) từ bản Markdown gốc ở
+  `legacy/project-brain/drafts-huong-dan/`; link chéo giữa các bài trỏ `/bai-viet/<slug>`.
+- Mục "Hướng dẫn" bị bỏ khỏi menu site; 7 trang React (`HuongDan*.tsx`) và route `/huong-dan/*`
+  bị xoá. `public/_redirects` chuyển 301 `/huong-dan/*` → `/bai-viet/<slug>` tương ứng.
+- Đánh đổi đã chấp nhận: Markdown không có hình quẻ render bằng component (`HinhQue`) hay tooltip
+  thuật ngữ (`ThuatNgu`) như bản React.
+- Nội dung vẫn là BẢN NHÁP chưa qua domain review (G2) — cần duyệt trước khi lên production.
 
 ## 10. Lộ trình
 

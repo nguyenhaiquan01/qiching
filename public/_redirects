@@ -1,6 +1,6 @@
 # Cloudflare Pages redirects — xem legacy/project-brain/10-ke-hoach-seo.md (Giai đoạn 0).
 #
-# CỐ Ý ĐỂ TRỐNG (không có rule nào).
+# Chỉ có redirect theo ĐƯỜNG DẪN (xem rule cuối file).
 #
 # Đã kiểm chứng trên UAT ngày 2026-09-02: Pages `_redirects` KHÔNG match theo hostname ở vế
 # nguồn. Bằng chứng, cùng một deployment:
@@ -16,3 +16,13 @@
 #     match theo absolute URL ở `_headers` ĐÃ được kiểm chứng là hoạt động.
 #
 # Chỉ thêm rule vào file này khi đó là redirect theo ĐƯỜNG DẪN trong cùng một site.
+
+# Mục "Hướng dẫn" (React, /huong-dan/*) đã bỏ 2026-11-03: 6 bài chuyển sang Bài viết (Worker
+# `qiching-content`, admin/). 301 để link cũ/bookmark vẫn sống. Slug đích phải khớp bài trong admin.
+/huong-dan            /bai-viet                          301
+/huong-dan/nap-giap   /bai-viet/nap-giap-la-gi           301
+/huong-dan/luc-than   /bai-viet/luc-than-la-gi           301
+/huong-dan/the-ung    /bai-viet/the-ung-la-gi            301
+/huong-dan/que-bien   /bai-viet/hao-dong-que-bien-la-gi  301
+/huong-dan/tuan-khong /bai-viet/tuan-khong-la-gi         301
+/huong-dan/ung-ky     /bai-viet/ung-ky-la-gi             301

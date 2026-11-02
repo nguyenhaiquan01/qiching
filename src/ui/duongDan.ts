@@ -112,13 +112,6 @@ export const DUONG_DAN_TINH = [
   "/64-que",
   "/que-da-luu",
   "/hoc-ghi-nho",
-  "/huong-dan",
-  "/huong-dan/nap-giap",
-  "/huong-dan/luc-than",
-  "/huong-dan/the-ung",
-  "/huong-dan/que-bien",
-  "/huong-dan/tuan-khong",
-  "/huong-dan/ung-ky",
   "/gioi-thieu",
 ] as const;
 
