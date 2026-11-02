@@ -50,11 +50,12 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test
-        run: npm test
-
+      # Build trước Test: test "host admin → SPA" đọc dist/web qua binding ASSETS.
       - name: Build SPA
         run: npm run build
+
+      - name: Test
+        run: npm test
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v3

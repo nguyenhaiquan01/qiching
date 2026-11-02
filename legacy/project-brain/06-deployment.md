@@ -324,5 +324,13 @@ Lưu ý vận hành:
 - Sửa template/CSS trang public → đổi `PHIEN_BAN_GIAO_DIEN` (`admin/worker/templates/layout.ts`):
   sau deploy, cron (≤ 5 phút) tự render lại các bài published; muốn ngay thì `POST /api/render-lai`.
   Bài đang có thay đổi chưa publish giữ HTML cũ tới khi bấm Publish lại.
+- **Phát hành production đầu tiên (2026-11-03)**, commit `0d1507f4c63b5e4945109f7bde68d665e7652652`
+  (= `origin/main`):
+  - Worker `qiching-content` version `6f2be32e-a53c-413d-b39a-1dc6c0282637`; 6 bài hướng dẫn nhập
+    bằng API với ngày đăng 03/10/2026.
+  - Site: build một lần, upload UAT (`817844e3`) → smoke test → upload nguyên `dist/` lên production
+    (`b035d777`); `shasum -c` khớp 5 file `dist/index.html` + `dist/assets/*` trước khi upload.
+  - Smoke test production: các trang chính 200, menu có "Bài viết", `/huong-dan/*` 301 sang bài
+    tương ứng, `robots.txt` có sitemap bài viết, trang bài không `noindex`, canonical đúng.
 - Rollback: `wrangler rollback --env uat` (code). Dữ liệu bài có bản backup ở `backups/` trong bucket
   trước mỗi lần publish/gỡ/xoá.
