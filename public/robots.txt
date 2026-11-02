@@ -11,3 +11,5 @@ Allow: /
 # canonical với prerender. Dùng đường dẫn tương đối để cùng một artifact chạy được ở UAT và
 # production.
 Sitemap: /sitemap.xml
+# Bài viết do Worker `qiching-content` phục vụ (admin/) — sitemap riêng, sinh lại mỗi lần publish.
+Sitemap: /bai-viet/sitemap.xml

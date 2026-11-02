@@ -28,10 +28,10 @@
     // Canonical luôn trỏ production, kể cả ở UAT (UAT đã noindex) — mục 7 file 15.
     "CANONICAL_ORIGIN": "https://qiching.org",
     "NOINDEX": "false",
-    // Điền sau khi tạo Access application cho admin.qiching.org (dashboard Zero Trust).
+    // Access app "QIChing Admin" (5aeb8795-6c62-4f2d-9262-0fdd67d095e6), policy Allow 1 email.
     // Để trống thì API admin trả 500 cho mọi request — fail closed, không bao giờ "cho qua".
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "ACCESS_TEAM_DOMAIN": "soft-wood-3d41.cloudflareaccess.com",
+    "ACCESS_AUD": "fca916d16045d95b1e2d29092dc454affc0b24455cbac10f2c3160db7042b5c2"
   },
   "observability": { "enabled": true },
   "env": {

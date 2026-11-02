@@ -297,11 +297,11 @@ publish thẳng từ admin, **không** đi qua quy trình build/deploy Pages ở
 
 | | UAT | Production |
 |---|---|---|
-| Worker | `qiching-content-uat` | `qiching-content` (chưa deploy) |
-| R2 bucket | `qiching-content-uat` (tạo 2026-11-02) | `qiching-content` (chưa tạo) |
+| Worker | `qiching-content-uat` | `qiching-content` |
+| R2 bucket | `qiching-content-uat` (tạo 2026-11-02) | `qiching-content` (tạo 2026-11-03) |
 | Admin | `admin-uat.qiching.org` (custom domain của Worker) | `admin.qiching.org` |
 | Route public | `uat.qiching.org/bai-viet*` | `qiching.org/bai-viet*` |
-| Cloudflare Access | app "QIChing Admin UAT" (tạo 2026-11-03), team `soft-wood-3d41.cloudflareaccess.com`, đăng nhập One-time PIN, Allow 1 email | app riêng (chưa tạo), AUD điền vào `vars.ACCESS_AUD` |
+| Cloudflare Access | app "QIChing Admin UAT" (tạo 2026-11-03), team `soft-wood-3d41.cloudflareaccess.com`, đăng nhập One-time PIN, Allow 1 email | app "QIChing Admin" (tạo 2026-11-03), cùng team, One-time PIN, Allow 1 email |
 
 Deploy: push `admin/**` lên `main` → workflow `deploy-admin.yml` tự deploy UAT. Production: chạy tay
 workflow đó với `env=production`, hoặc `cd admin && npm run deploy:prod`.
