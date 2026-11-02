@@ -227,6 +227,7 @@ describe("render lại khi đổi giao diện", () => {
     const htmlSach = await (await trangPublic("/bai-viet/que-can-la-gi")).text();
     expect(htmlSach).toContain('class="app-shell theme-stitch"');
     expect(htmlSach).toContain(sach.title);
+    expect(htmlSach).not.toContain("Thử áp dụng");
     expect(await (await trangPublic("/bai-viet/que-khon-la-gi")).text()).toBe("giao-dien-cu");
   });
 

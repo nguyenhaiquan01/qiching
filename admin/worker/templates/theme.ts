@@ -95,7 +95,7 @@ h1,h2,h3{margin:0 0 .5em;font-weight:600}
 .theme-stitch .the::before,.theme-stitch .the::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--text-dim);pointer-events:none}
 .theme-stitch .the::before{top:4px;left:4px;border-right:none;border-bottom:none}
 .theme-stitch .the::after{bottom:4px;right:4px;border-left:none;border-top:none}
-.theme-stitch .the h1,.theme-stitch .the h2,.theme-stitch .tieu-de-the{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--text);border-bottom:1px solid rgba(74,74,74,.15);padding-bottom:8px;margin:0 0 18px}
+.theme-stitch .the h1,.theme-stitch .the h2{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--text);border-bottom:1px solid rgba(74,74,74,.15);padding-bottom:8px;margin:0 0 18px}
 .theme-stitch .nut{border-radius:0;border:0;text-transform:uppercase;letter-spacing:.06em;padding:12px 18px}
 .theme-stitch .nut.phu{background:transparent;border:1px solid var(--accent);color:var(--accent)}
 .ghi-chu{font-size:.85rem;color:var(--text-dim)}

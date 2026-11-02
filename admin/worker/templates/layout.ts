@@ -18,7 +18,7 @@ export const TEN_SITE = "QIChing";
 
 /** Đổi chuỗi này mỗi khi sửa template/CSS trang public: cron thấy khác bản đã ghi trong R2 sẽ tự
  * render lại mọi bài published (`renderLaiTatCa`), không phải bấm Publish lại từng bài. */
-export const PHIEN_BAN_GIAO_DIEN = "2026-11-03-bo-huong-dan";
+export const PHIEN_BAN_GIAO_DIEN = "2026-11-03-bo-thu-ap-dung";
 
 export interface ThongTinTrang {
   /** Nội dung `<title>` đầy đủ. */

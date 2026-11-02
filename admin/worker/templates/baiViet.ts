@@ -94,11 +94,6 @@ ${moDau}
 </div>
 </header>
 ${cacMuc.map((muc) => `<section class="the noi-dung">\n${muc}</section>`).join("\n")}
-<aside class="the">
-<p class="tieu-de-the">Thử áp dụng</p>
-<p>Gieo một quẻ cho việc bạn đang băn khoăn, hoặc tra cứu ý nghĩa 64 quẻ.</p>
-<a class="nut" href="/">Gieo quẻ ngay</a><a class="nut phu" href="/64-que">Xem 64 quẻ</a>
-</aside>
 </article>`;
 
   return khungTrang({
