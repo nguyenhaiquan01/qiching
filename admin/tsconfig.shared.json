@@ -1,0 +1,7 @@
+{
+  // `shared/` CỐ Ý không có lib DOM lẫn type Workers: nó chạy cả trong Worker lẫn trình duyệt
+  // nên không được dựa vào API riêng của bên nào. Test thuần chạy trên Node.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": [], "tsBuildInfoFile": "node_modules/.tmp/shared.tsbuildinfo" },
+  "include": ["shared", "test/shared"]
+}

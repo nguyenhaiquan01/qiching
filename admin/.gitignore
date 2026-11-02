@@ -1,0 +1,7 @@
+# Biến local cho `wrangler dev` — copy từ .dev.vars.example
+.dev.vars
+.dev.vars.*
+.wrangler
+# Sinh bằng `npm run cf-typegen` (typecheck tự chạy)
+worker-configuration.d.ts
+!.dev.vars.example

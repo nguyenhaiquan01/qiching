@@ -288,3 +288,41 @@ Cloudflare Pages cũng đang cung cấp SPA fallback khi không có file `404.ht
 
 Nếu chuyển sang GitHub Pages ở subpath, phải thay `base`, bổ sung workflow publish và kiểm thử lại
 deep-link/404 fallback. Đây không phải cấu hình của hệ thống đang chạy hiện nay.
+
+## 12. Worker bài viết + Admin (`admin/`)
+
+Hệ thống riêng, deploy độc lập với site tĩnh ở trên — thiết kế ở
+[`15-admin-bai-viet-seo-design-tech-spec.md`](15-admin-bai-viet-seo-design-tech-spec.md). Bài viết
+publish thẳng từ admin, **không** đi qua quy trình build/deploy Pages ở mục 6.
+
+| | UAT | Production |
+|---|---|---|
+| Worker | `qiching-content-uat` | `qiching-content` (chưa deploy) |
+| R2 bucket | `qiching-content-uat` (tạo 2026-11-02) | `qiching-content` (chưa tạo) |
+| Admin | `admin-uat.qiching.org` (custom domain của Worker) | `admin.qiching.org` |
+| Route public | `uat.qiching.org/bai-viet*` | `qiching.org/bai-viet*` |
+| Cloudflare Access | app "QIChing Admin UAT" (tạo 2026-11-03), team `soft-wood-3d41.cloudflareaccess.com`, đăng nhập One-time PIN, Allow 1 email | app riêng (chưa tạo), AUD điền vào `vars.ACCESS_AUD` |
+
+Deploy: push `admin/**` lên `main` → workflow `deploy-admin.yml` tự deploy UAT. Production: chạy tay
+workflow đó với `env=production`, hoặc `cd admin && npm run deploy:prod`.
+
+Lưu ý vận hành:
+
+- Worker route trên zone chạy **trước** Pages: route `/bai-viet*` do Worker trả, mọi đường dẫn khác
+  vẫn do Pages trả (đã kiểm chứng trên UAT 2026-11-02). Vì vậy site chính không được có route nào
+  dưới `/bai-viet` — có test chặn ở `src/ui/__tests__/duongDan.test.ts`.
+- Response của Worker **không** đi qua `public/_headers`: `noindex` của UAT do Worker tự gắn
+  (`NOINDEX=true`).
+- Chưa có `ACCESS_TEAM_DOMAIN`/`ACCESS_AUD` thì API admin trả 500 cho mọi request (fail closed).
+- Access phủ **toàn bộ** host admin, kể cả `/fonts/*` — không tạo rule Bypass. Iframe xem trước dùng
+  `sandbox="allow-same-origin"` để request font mang cookie Access (xem mục 15 file 15).
+- Đổi team name trong Zero Trust thì issuer JWT đổi theo: phải cập nhật `ACCESS_TEAM_DOMAIN` rồi deploy
+  lại, nếu không mọi request admin bị 401.
+- Trước khi lên production: tạo bucket + Access app production, điền AUD, deploy, thêm
+  `Sitemap: https://qiching.org/bai-viet/sitemap.xml` vào `public/robots.txt` (cần build/deploy site),
+  khai sitemap đó trên Search Console.
+- Sửa template/CSS trang public → đổi `PHIEN_BAN_GIAO_DIEN` (`admin/worker/templates/layout.ts`):
+  sau deploy, cron (≤ 5 phút) tự render lại các bài published; muốn ngay thì `POST /api/render-lai`.
+  Bài đang có thay đổi chưa publish giữ HTML cũ tới khi bấm Publish lại.
+- Rollback: `wrangler rollback --env uat` (code). Dữ liệu bài có bản backup ở `backups/` trong bucket
+  trước mỗi lần publish/gỡ/xoá.

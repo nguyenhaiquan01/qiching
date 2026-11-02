@@ -11,6 +11,8 @@ on:
     paths-ignore:
       - "legacy/project-brain/**"
       - "**/*.md"
+      # Admin bài viết deploy riêng (Worker), không cần build lại site.
+      - "admin/**"
   workflow_dispatch: {}
 
 concurrency:

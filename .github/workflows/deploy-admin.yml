@@ -1,0 +1,66 @@
+name: Deploy Admin bài viết
+
+# Worker `qiching-content` (admin + trang /bai-viet) — xem
+# legacy/project-brain/15-admin-bai-viet-seo-design-tech-spec.md mục 10.
+# Push vào `admin/**` trên main → tự deploy UAT. Production chỉ chạy tay (workflow_dispatch),
+# theo tinh thần 06-deployment.md: UAT trước, production sau.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "admin/**"
+      - ".github/workflows/deploy-admin.yml"
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Môi trường"
+        type: choice
+        options: [uat, production]
+        default: uat
+
+concurrency:
+  group: deploy-admin-${{ github.event.inputs.env || 'uat' }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: admin
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build SPA
+        run: npm run build
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: admin
+          wranglerVersion: "4.156.1"
+          command: deploy ${{ (github.event.inputs.env || 'uat') == 'uat' && '--env uat' || '' }}

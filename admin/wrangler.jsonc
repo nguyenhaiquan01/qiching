@@ -1,0 +1,97 @@
+// Worker bài viết QIChing — xem legacy/project-brain/15-admin-bai-viet-seo-design-tech-spec.md.
+// Một Worker phục vụ ba thứ: API admin + SPA admin (host admin*), trang public /bai-viet*, cron hẹn giờ.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qiching-content",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "dist/web",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // BẮT BUỘC: không có cờ này, SPA fallback sẽ trả index.html của admin cho cả
+    // `qiching.org/bai-viet/xyz`. Mọi request phải vào code dispatch theo host trước (mục 5.1).
+    "run_worker_first": true
+  },
+  "r2_buckets": [{ "binding": "R2", "bucket_name": "qiching-content" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "routes": [
+    { "pattern": "admin.qiching.org", "custom_domain": true },
+    // MỘT pattern có `*`: pattern không có `*` không khớp khi URL có query string (`/bai-viet?utm_source=fb`
+    // từng rơi vào 404 của SPA). `*` cũng khớp `/bai-vietnam` — Worker trả các path đó về Pages.
+    { "pattern": "qiching.org/bai-viet*", "zone_name": "qiching.org" }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ADMIN_HOST": "admin.qiching.org",
+    "PUBLIC_ORIGIN": "https://qiching.org",
+    // Canonical luôn trỏ production, kể cả ở UAT (UAT đã noindex) — mục 7 file 15.
+    "CANONICAL_ORIGIN": "https://qiching.org",
+    "NOINDEX": "false",
+    // Điền sau khi tạo Access application cho admin.qiching.org (dashboard Zero Trust).
+    // Để trống thì API admin trả 500 cho mọi request — fail closed, không bao giờ "cho qua".
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "uat": {
+      "name": "qiching-content-uat",
+      "r2_buckets": [{ "binding": "R2", "bucket_name": "qiching-content-uat" }],
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "routes": [
+        { "pattern": "admin-uat.qiching.org", "custom_domain": true },
+        { "pattern": "uat.qiching.org/bai-viet*", "zone_name": "qiching.org" }
+      ],
+      "vars": {
+        "ENVIRONMENT": "uat",
+        "ADMIN_HOST": "admin-uat.qiching.org",
+        "PUBLIC_ORIGIN": "https://uat.qiching.org",
+        "CANONICAL_ORIGIN": "https://qiching.org",
+        "NOINDEX": "true",
+        // Access app "QIChing Admin UAT" (2bece318-db4e-4301-abcb-4f24ec0212ea), policy Allow 1 email.
+        // Không phải bí mật: team domain + AUD đều công khai, chữ ký JWT mới là thứ được kiểm.
+        "ACCESS_TEAM_DOMAIN": "soft-wood-3d41.cloudflareaccess.com",
+        "ACCESS_AUD": "8968e08360fa605d2002dcd70238dd69cfc322ef24916be5c301bf363a452586"
+      }
+    },
+    // Chỉ cho `npm run dev:worker`. Không có route nên wrangler dev giữ nguyên host của request
+    // (có route thì nó đổi mọi host thành admin.qiching.org, dispatch theo host hết tác dụng).
+    // Admin ở localhost, trang public ở 127.0.0.1. ENVIRONMENT=local + DEV_AUTH_EMAIL đến từ
+    // `.dev.vars.dev`, không bao giờ nằm ở đây.
+    "dev": {
+      "name": "qiching-content-dev",
+      "workers_dev": false,
+      "routes": [],
+      "triggers": { "crons": [] },
+      "r2_buckets": [{ "binding": "R2", "bucket_name": "qiching-content-dev" }],
+      "vars": {
+        "ENVIRONMENT": "dev",
+        "ADMIN_HOST": "localhost",
+        "PUBLIC_ORIGIN": "http://127.0.0.1:8787",
+        "CANONICAL_ORIGIN": "https://qiching.org",
+        "NOINDEX": "true",
+        "ACCESS_TEAM_DOMAIN": "",
+        "ACCESS_AUD": ""
+      }
+    },
+    // Chỉ dùng cho vitest — không bao giờ deploy (không có route).
+    "test": {
+      "name": "qiching-content-test",
+      // Rỗng tường minh: không khai thì env thừa hưởng route production (kể cả custom domain
+      // admin.qiching.org) — lỡ deploy env này sẽ giành domain của production.
+      "routes": [],
+      "triggers": { "crons": [] },
+      "r2_buckets": [{ "binding": "R2", "bucket_name": "qiching-content-test" }],
+      "vars": {
+        "ENVIRONMENT": "test",
+        "ADMIN_HOST": "admin.test.qiching.org",
+        "PUBLIC_ORIGIN": "https://test.qiching.org",
+        "CANONICAL_ORIGIN": "https://qiching.org",
+        "NOINDEX": "true",
+        "ACCESS_TEAM_DOMAIN": "qiching-test.cloudflareaccess.com",
+        "ACCESS_AUD": "aud-test"
+      }
+    }
+  }
+}

@@ -29,8 +29,14 @@ const TRANG = [
   { nhan: "Học ghi nhớ", duongDan: "/hoc-ghi-nho" },
   { nhan: "Quẻ đã lưu", duongDan: "/que-da-luu" },
   { nhan: "Hướng dẫn", duongDan: "/huong-dan" },
+  { nhan: "Bài viết", duongDan: "/bai-viet" },
   { nhan: "Giới thiệu", duongDan: "/gioi-thieu" },
 ] as const;
+
+/** `/bai-viet*` không thuộc SPA: Worker `qiching-content` phục vụ (xem
+ * `legacy/project-brain/15-admin-bai-viet-seo-design-tech-spec.md`). Phải tải lại cả trang —
+ * `NavLink` sẽ điều hướng phía client và rơi vào trang 404 của SPA. */
+const NGOAI_SPA = new Set<string>(["/bai-viet"]);
 
 /** State truyền qua `navigate(..., { state })` khi xem lại một quẻ đã lưu.
  *
@@ -67,16 +73,22 @@ function BoCuc() {
         <span className="app-slogan">Hiểu Dịch · Hiểu Thời · Hiểu Mình</span>
       </header>
       <nav className="app-nav khong-in">
-        {TRANG.map((t) => (
-          <NavLink
-            key={t.duongDan}
-            to={t.duongDan}
-            end={t.duongDan === "/"}
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            {t.nhan}
-          </NavLink>
-        ))}
+        {TRANG.map((t) =>
+          NGOAI_SPA.has(t.duongDan) ? (
+            <a key={t.duongDan} href={t.duongDan}>
+              {t.nhan}
+            </a>
+          ) : (
+            <NavLink
+              key={t.duongDan}
+              to={t.duongDan}
+              end={t.duongDan === "/"}
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {t.nhan}
+            </NavLink>
+          ),
+        )}
       </nav>
       <main>
         <ChuanHoaDuongDan>

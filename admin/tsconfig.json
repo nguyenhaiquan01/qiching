@@ -1,0 +1,10 @@
+{
+  // Ba môi trường chạy khác nhau nên ba tsconfig; file này chỉ gom lại cho `tsc -b`.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.shared.json" },
+    { "path": "./tsconfig.worker.json" },
+    { "path": "./tsconfig.web.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

@@ -1,0 +1,4 @@
+# Chỉ cho `npm run dev:worker` (wrangler dev --env dev). Copy thành .dev.vars.dev —
+# KHÔNG đặt tên .dev.vars: file đó áp cho MỌI env, kể cả env test của vitest.
+ENVIRONMENT=local
+DEV_AUTH_EMAIL=dev@local

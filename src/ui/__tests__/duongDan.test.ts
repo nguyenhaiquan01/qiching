@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DANH_SACH_DUONG_DAN,
   DANH_SACH_QUE,
   boDau,
   duongDanQue,
@@ -142,5 +143,13 @@ describe("timQueTheoTenChuan", () => {
     for (const que of DANH_SACH_QUE) {
       expect(timQueTheoTenChuan(que.tenQueChuan)).toBeDefined();
     }
+  });
+});
+
+describe("DANH_SACH_DUONG_DAN", () => {
+  it("không chiếm namespace /bai-viet — namespace đó do Worker bài viết phục vụ", () => {
+    // Worker route `qiching.org/bai-viet*` chạy TRƯỚC Pages, nên route prerender nào trùng prefix
+    // sẽ không bao giờ tới được tay người dùng. Xem legacy/project-brain/15-admin-bai-viet-seo-design-tech-spec.md.
+    expect(DANH_SACH_DUONG_DAN.filter((d) => d === "/bai-viet" || d.startsWith("/bai-viet/"))).toEqual([]);
   });
 });

@@ -50,3 +50,6 @@ coverage
 *.exe.manifest
 Thumbs.db
 ~$*
+
+# Token Cloudflare tạm (không bao giờ commit)
+api token.txt

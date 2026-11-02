@@ -52,6 +52,13 @@ QIChing.org today is a **fully static site**, not a dynamic web app with a serve
 
 ## Decision required before Section 52 Step 3/Step 4 ("Database" / "Backend")
 
+> **ĐÃ CHỐT 2026-11-02: Option A** — chủ sở hữu yêu cầu publish bài trực tiếp từ Admin, không qua
+> git/build, theo mô hình "Bài viết SEO" của Web Admin Thở Đi Con (Worker + R2, render HTML tĩnh lúc
+> publish, phục vụ ở `/bai-viet/*`). Site chính vẫn giữ content-as-code như cũ. Spec thực thi:
+> [`14-admin-bai-viet-seo-functional-spec.md`](14-admin-bai-viet-seo-functional-spec.md) và
+> [`15-admin-bai-viet-seo-design-tech-spec.md`](15-admin-bai-viet-seo-design-tech-spec.md) — khi
+> mâu thuẫn với các mục bên dưới thì hai file đó thắng.
+
 Implementing this spec as literally written (Prisma model, `/api/admin/*`, DB-backed
 DRAFT/PUBLISHED, session-based auth with `ADMIN`/`EDITOR` roles) means **adding a server, a
 database, and an authentication system to a project that currently has none of the three** — a
