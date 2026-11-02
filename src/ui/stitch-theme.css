@@ -222,3 +222,22 @@
 .theme-stitch .diem-luc-than .o {
   border-radius: 0;
 }
+
+/* Trang "Học ghi nhớ" (HocGhiNho.tsx, QueSelectionGrid.tsx, LearnCard.tsx,
+ * HexagramDisplay.tsx) dùng cùng bộ khung/thẻ/nút như phần còn lại của site — bo góc vuông ở
+ * đây cho khớp `.the`/`.the-que` thay vì để mặc định bo tròn của các file CSS gốc. */
+.theme-stitch .hoc-ghi-nho,
+.theme-stitch .selection-box,
+.theme-stitch .card-count,
+.theme-stitch .stat-item,
+.theme-stitch .jump-control,
+.theme-stitch .debug-info,
+.theme-stitch .debug-info pre,
+.theme-stitch .finish-message,
+.theme-stitch .que-grid,
+.theme-stitch .grid-button,
+.theme-stitch .learn-card,
+.theme-stitch .card-body,
+.theme-stitch .hexagram-display {
+  border-radius: 0;
+}

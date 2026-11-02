@@ -16,47 +16,23 @@
 
 .quick-btn {
   padding: 0.6rem 1.2rem;
-  border: 2px solid #d0d0d0;
-  background: white;
-  border-radius: 6px;
-  cursor: pointer;
   font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
   white-space: nowrap;
 }
 
-.quick-btn.random {
-  border-color: #f39c12;
-  color: #f39c12;
+.que-selection-grid .quick-btn.random {
+  border-color: var(--warning);
+  color: var(--warning);
 }
 
-.quick-btn.random:hover {
-  background: #fff9f0;
-  box-shadow: 0 2px 6px rgba(243, 156, 18, 0.2);
-  transform: translateY(-1px);
+.que-selection-grid .quick-btn.all {
+  border-color: var(--success);
+  color: var(--success);
 }
 
-.quick-btn.all {
-  border-color: #27ae60;
-  color: #27ae60;
-}
-
-.quick-btn.all:hover {
-  background: #f0f8f3;
-  box-shadow: 0 2px 6px rgba(39, 174, 96, 0.2);
-  transform: translateY(-1px);
-}
-
-.quick-btn.clear {
-  border-color: #e74c3c;
-  color: #e74c3c;
-}
-
-.quick-btn.clear:hover {
-  background: #fef5f3;
-  box-shadow: 0 2px 6px rgba(231, 76, 60, 0.2);
-  transform: translateY(-1px);
+.que-selection-grid .quick-btn.clear {
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 /* Grid Container */
@@ -72,9 +48,9 @@
   grid-auto-rows: auto;
   gap: 0.75rem;
   padding: 1rem;
-  background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+  background: var(--bg);
   border-radius: 12px;
-  border: 2px solid #e0e0e0;
+  border: 1px solid var(--border);
   width: 100%;
 }
 
@@ -86,12 +62,23 @@
   display: flex;
 }
 
+/* Bọc rê-chuột (xem HoverInfo.tsx) cần lấp đầy ô lưới như `.grid-button` trước đây — mặc định
+ * `.hover-boc`/`.hover-trigger` là inline-block/inline nên co theo nội dung nếu không ép rộng.
+ * Trigger ở đây là cả ô thẻ (không phải một đoạn chữ) nên cũng bỏ gạch chân chấm mặc định của
+ * `.hover-trigger`, giống cách `.the-que-hover-trigger` làm ở lưới 64 quẻ. */
+.grid-button-hover-boc,
+.grid-button-hover-trigger {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+
 .grid-button {
   width: 100%;
   min-height: 100px;
   padding: 6px;
-  border: 2px solid #d0d0d0;
-  background: white;
+  border: 1px solid var(--border);
+  background: var(--bg);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -102,43 +89,37 @@
   gap: 3px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #333;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  color: var(--text);
 }
 
 .grid-button:hover {
-  border-color: #4a90e2;
-  background: #f0f5ff;
-  box-shadow: 0 4px 8px rgba(74, 144, 226, 0.15);
-  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
 .grid-button.selected {
-  border-color: #27ae60;
-  background: linear-gradient(135deg, #d4f1d4 0%, #e8f8e8 100%);
-  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.25);
+  border-color: var(--accent);
+  background: var(--bg-elevated);
 }
 
 .grid-button.selected:hover {
-  border-color: #27ae60;
-  box-shadow: 0 6px 16px rgba(39, 174, 96, 0.3);
+  border-color: var(--accent);
 }
 
 .grid-number {
   font-size: 1rem;
   font-weight: 700;
-  color: #333;
+  color: var(--text-dim);
 }
 
 .grid-name {
   font-size: 0.7rem;
-  color: #666;
+  color: var(--text);
   text-align: center;
   line-height: 1.2;
 }
 
 .grid-button.selected .grid-name {
-  color: #27ae60;
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -146,22 +127,22 @@
 .selection-stats {
   text-align: center;
   padding: 1rem;
-  background: linear-gradient(135deg, #f0f5ff 0%, #f5f0ff 100%);
+  background: var(--bg);
   border-radius: 8px;
-  border: 2px solid #4a90e2;
+  border: 1px solid var(--accent);
 }
 
-.stat-label {
+.selection-stats .stat-label {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #666;
+  color: var(--text-dim);
 }
 
-.stat-value {
+.selection-stats .stat-value {
   margin-left: 0.5rem;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #4a90e2;
+  color: var(--accent);
 }
 
 /* Responsive Design */
@@ -249,7 +230,7 @@
     font-size: 0.9rem;
   }
 
-  .stat-value {
+  .selection-stats .stat-value {
     font-size: 1.1rem;
   }
 }

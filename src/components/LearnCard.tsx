@@ -151,13 +151,13 @@ export const LearnCard: React.FC<LearnCardProps> = ({
       {isFlipped && !showFeedback && (
         <div className="review-buttons">
           <button
-            className="review-btn forget"
+            className="review-btn forget nut phu"
             onClick={() => handleReview("forget")}
           >
             😰 Quên
           </button>
           <button
-            className="review-btn remember"
+            className="review-btn remember nut phu"
             onClick={() => handleReview("remember")}
           >
             😊 Nhớ

@@ -232,8 +232,8 @@ export const HocGhiNho: React.FC = () => {
           </p>
         </div>
 
-        <button 
-          className="start-button" 
+        <button
+          className="start-button nut"
           onClick={handleStartSession}
           disabled={totalCards === 0}
         >
@@ -304,7 +304,7 @@ export const HocGhiNho: React.FC = () => {
       {/* Navigation */}
       <div className="navigation-buttons">
         <button
-          className="nav-btn prev"
+          className="nav-btn prev nut phu"
           onClick={handlePrevious}
           disabled={currentIndex === 0}
         >
@@ -329,7 +329,7 @@ export const HocGhiNho: React.FC = () => {
         </div>
 
         <button
-          className="nav-btn next"
+          className="nav-btn next nut phu"
           onClick={handleNext}
           disabled={currentIndex === cards.length - 1}
         >
@@ -339,10 +339,10 @@ export const HocGhiNho: React.FC = () => {
 
       {/* Session Control */}
       <div className="session-control">
-        <button className="restart-btn" onClick={handleRestartCurrentSession}>
+        <button className="restart-btn nut phu" onClick={handleRestartCurrentSession}>
           ↻ Quay lại từ đầu
         </button>
-        <button className="change-content-btn" onClick={handleResetSession}>
+        <button className="change-content-btn nut phu" onClick={handleResetSession}>
           ⚙️ Thay đổi nội dung
         </button>
       </div>
@@ -357,7 +357,7 @@ export const HocGhiNho: React.FC = () => {
           <p className="accuracy">
             Độ chính xác: <strong>{Math.round((stats.remember / cards.length) * 100)}%</strong>
           </p>
-          <button className="reset-button" onClick={handleResetSession}>
+          <button className="reset-button nut" onClick={handleResetSession}>
             ↻ Học lại
           </button>
         </div>

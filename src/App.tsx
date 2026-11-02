@@ -26,8 +26,8 @@ const TRANG = [
   { nhan: "Xem quẻ", duongDan: "/" },
   { nhan: "Tìm ngày tốt", duongDan: "/tim-ngay-tot" },
   { nhan: "64 Quẻ Kinh Dịch", duongDan: "/64-que" },
+  { nhan: "Học ghi nhớ", duongDan: "/hoc-ghi-nho" },
   { nhan: "Quẻ đã lưu", duongDan: "/que-da-luu" },
-  { nhan: "🧠 Học ghi nhớ", duongDan: "/hoc-ghi-nho" },
   { nhan: "Hướng dẫn", duongDan: "/huong-dan" },
   { nhan: "Giới thiệu", duongDan: "/gioi-thieu" },
 ] as const;
