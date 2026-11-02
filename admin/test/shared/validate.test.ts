@@ -72,4 +72,10 @@ describe("goiYSeo", () => {
   it("gợi ý khi quá ngắn, bỏ qua ô trống", () => {
     expect(goiYSeo({ title: "Quẻ Càn", description: "" })).toEqual(["Tiêu đề nên dài 30–60 ký tự (hiện 7)"]);
   });
+
+  it("gợi ý khi mô tả chỉ lặp lại tiêu đề", () => {
+    const tieuDe = "Thử luận Âm Dương dưới góc nhìn của hậu thế";
+    expect(goiYSeo({ title: tieuDe, description: `${tieuDe}.` })).toContainEqual(expect.stringContaining("lặp lại tiêu đề"));
+    expect(goiYSeo({ title: "", description: tieuDe })).not.toContainEqual(expect.stringContaining("lặp lại tiêu đề"));
+  });
 });

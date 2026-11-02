@@ -60,5 +60,9 @@ export function goiYSeo(bai: Pick<ArticleInput, "title" | "description">): strin
   const [mtMin, mtMax] = GIOI_HAN.moTaGoiY;
   if (dt && (dt < tdMin || dt > tdMax)) goiY.push(`Tiêu đề nên dài ${tdMin}–${tdMax} ký tự (hiện ${dt})`);
   if (dm && (dm < mtMin || dm > mtMax)) goiY.push(`Mô tả nên dài ${mtMin}–${mtMax} ký tự (hiện ${dm})`);
+  const chuan = (t: string) => t.trim().toLowerCase().replace(/[.!?…\s]+$/u, "");
+  if (dt && dm && chuan(bai.description).startsWith(chuan(bai.title))) {
+    goiY.push("Mô tả đang lặp lại tiêu đề — nên nói thêm người đọc sẽ hiểu/làm được gì sau bài");
+  }
   return goiY;
 }

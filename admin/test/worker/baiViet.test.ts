@@ -237,3 +237,46 @@ describe("render lại khi đổi giao diện", () => {
     expect(await renderLaiTatCa(env, ACTOR_CRON, false)).toBeNull();
   });
 });
+
+describe("publish giữ ngày đăng gốc", () => {
+  beforeAll(caiDatAccess);
+  beforeEach(donR2);
+
+  const tao = async () => docBai(await api("/api/articles", { method: "POST", json: BAI_DU }));
+
+  it("lần publish đầu nhận publishedAt trong quá khứ, trang không hiện 'cập nhật'", async () => {
+    const bai = await tao();
+    const res = await api(`/api/articles/${bai.id}/publish`, { method: "POST", json: { publishedAt: "2026-10-03T03:00:00.000Z" } });
+    const pub = await docBai(res);
+    expect(pub.publishedAt).toBe("2026-10-03T03:00:00.000Z");
+    expect((await danhSach()).find((b) => b.id === bai.id)?.dirty).toBe(false);
+    const html = await (await trangPublic("/bai-viet/que-can-la-gi")).text();
+    expect(html).toContain("Đăng <time datetime=\"2026-10-03T03:00:00.000Z\">03/10/2026</time>");
+    expect(html).not.toContain("cập nhật");
+  });
+
+  it("từ chối ngày tương lai, ngày sai dạng, và đổi ngày của bài đã từng publish", async () => {
+    const bai = await tao();
+    const goi = (publishedAt: unknown) => api(`/api/articles/${bai.id}/publish`, { method: "POST", json: { publishedAt } });
+    expect((await goi("2999-01-01T00:00:00Z")).status).toBe(400);
+    expect((await goi("không phải ngày")).status).toBe(400);
+    expect((await api(`/api/articles/${bai.id}/publish`, { method: "POST" })).status).toBe(200);
+    expect((await goi("2026-10-03T03:00:00Z")).status).toBe(400);
+  });
+});
+
+describe("trang mục lục", () => {
+  beforeAll(caiDatAccess);
+  beforeEach(donR2);
+
+  it("chip lọc cho từng loại đang có bài, không còn khối lộ trình", async () => {
+    await taoVaPublish({ slug: "luc-than-la-gi", type: "guide" });
+    await taoVaPublish({ slug: "bai-khac", type: "seo", title: "Một bài kiến thức khác về Kinh Dịch cho người đọc" });
+    const html = await (await trangPublic("/bai-viet")).text();
+    expect(html).not.toContain("lo-trinh");
+    expect(html).toContain('data-loai="guide" aria-pressed="false">Hướng dẫn</button>');
+    expect(html).toContain('data-loai="seo" aria-pressed="false">Kiến thức</button>');
+    expect(html).not.toContain('data-loai="research"');
+    expect(html).toContain('<div class="cong-cu" hidden>');
+  });
+});

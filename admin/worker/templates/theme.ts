@@ -114,8 +114,24 @@ h1,h2,h3{margin:0 0 .5em;font-weight:600}
 .bang-cuon table{width:100%;border-collapse:collapse;font-size:.88rem}
 .bang-cuon th,.bang-cuon td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
 .bang-cuon th{color:var(--text-dim);font-weight:600;font-size:.78rem;text-transform:uppercase}
+main{width:100%;max-width:1040px;margin:0 auto}
+.theme-stitch main a:not(.nut){color:#5c3d2e;text-decoration-color:rgba(92,61,46,.35);text-underline-offset:3px}
+.theme-stitch main a:not(.nut):visited{color:#6e4a3b}
+.theme-stitch main a:not(.nut):hover{color:var(--accent);text-decoration-color:currentColor}
+.ghi-chu{font-size:.8rem;color:#7a6f63}
+.gioi-thieu{color:var(--text-dim);margin:0 0 16px}
+.cong-cu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 4px}
+.hang-chip{display:flex;flex-wrap:wrap;gap:8px}
+.chip-loc{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font:inherit;font-size:.78rem;font-weight:600;line-height:1.3;cursor:pointer}
+.chip-loc[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.o-tim{flex:1 1 220px;max-width:320px;font:inherit;font-size:.9rem;padding:6px 0;border:0;border-bottom:1px solid rgba(74,74,74,.5);background:transparent;color:var(--text)}
+.o-tim:focus{outline:none;border-bottom-color:var(--accent)}
 .danh-sach-bai{list-style:none;padding:0;margin:0}
-.danh-sach-bai li{padding:14px 0;border-top:1px solid rgba(74,74,74,.15)}
-.danh-sach-bai .ghi-chu{margin:0 0 2px}
-.theme-stitch .the .danh-sach-bai h2{font-size:1.05rem;text-transform:none;letter-spacing:0;border:0;padding:0;margin:0 0 4px}
-.danh-sach-bai p{margin:0}`;
+.danh-sach-bai li{padding:16px 0;border-top:1px solid rgba(74,74,74,.15)}
+.danh-sach-bai .ghi-chu{margin:0 0 4px}
+.theme-stitch .the .danh-sach-bai h2{font-size:1.1rem;text-transform:none;letter-spacing:0;border:0;padding:0;margin:0 0 4px;line-height:1.3}
+.theme-stitch .the .danh-sach-bai h2 a{color:#3d2a20;text-decoration:none}
+.theme-stitch .the .danh-sach-bai h2 a:visited{color:#5a4033}
+.theme-stitch .the .danh-sach-bai h2 a:hover{color:var(--accent);text-decoration:underline}
+.danh-sach-bai .mo-ta{margin:0;font-size:.95rem;color:var(--text-dim)}
+.khong-thay{color:var(--text-dim);font-style:italic}`;

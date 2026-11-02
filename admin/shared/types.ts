@@ -7,10 +7,12 @@ export const TRANG_THAI_BAI = ["draft", "scheduled", "published"] as const;
 export type ArticleStatus = (typeof TRANG_THAI_BAI)[number];
 
 /** Một hệ thống Article cho mọi loại nội dung — mục 22 file 12, không dựng hệ thống riêng cho từng loại. */
-export const LOAI_BAI = ["research", "seo", "guide", "other"] as const;
+// Thứ tự = thứ tự chip lọc ở trang `/bai-viet` và ô chọn trong admin.
+export const LOAI_BAI = ["intro", "guide", "seo", "research", "other"] as const;
 export type ArticleType = (typeof LOAI_BAI)[number];
 
 export const NHAN_LOAI_BAI: Record<ArticleType, string> = {
+  intro: "Nhập môn",
   research: "Nghiên cứu",
   seo: "Kiến thức",
   guide: "Hướng dẫn",

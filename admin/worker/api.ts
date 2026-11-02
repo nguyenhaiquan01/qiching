@@ -76,7 +76,12 @@ export async function xuLyApi(req: Request, env: Env, actor: string): Promise<Re
         return json({ ok: true });
       }
     } else if (phuongThuc === "POST") {
-      if (hanhDong === "publish") return json({ article: await publishBai(env, id, actor) });
+      if (hanhDong === "publish") {
+        // Body tuỳ chọn: `{ publishedAt }` để giữ ngày đăng gốc của bài chuyển từ nơi khác về.
+        const coBody = (await req.clone().text()).trim() !== "";
+        const body = coBody ? await docJson<{ publishedAt?: unknown }>(req) : {};
+        return json({ article: await publishBai(env, id, actor, body.publishedAt) });
+      }
       if (hanhDong === "unpublish") return json({ article: await goBai(env, id, actor) });
       if (hanhDong === "unschedule") return json({ article: await huyHenGioBai(env, id, actor) });
       const body = await docJson<{ scheduledAt?: unknown }>(req);

@@ -152,13 +152,25 @@ export async function capNhatBai(
 
 // ── Publish / gỡ ────────────────────────────────────────────────────────────
 
-export async function publishBai(env: Env, id: string, actor: string): Promise<Article> {
+/** Ngày đăng lùi về quá khứ — chỉ cho lần publish đầu (bài chuyển từ nơi khác về giữ ngày gốc). */
+function ngayDangGoc(bai: Article, giaTri: unknown, bayGio: string): string | null {
+  if (giaTri === undefined || giaTri === null) return null;
+  if (bai.publishedAt) throw new LoiApi(400, "Bài đã từng publish — không đổi được ngày đăng");
+  const ngay = typeof giaTri === "string" ? new Date(giaTri) : null;
+  if (!ngay || Number.isNaN(ngay.getTime())) throw new LoiApi(400, "publishedAt không phải thời điểm hợp lệ");
+  const iso = ngay.toISOString();
+  if (iso > bayGio) throw new LoiApi(400, "publishedAt không được ở tương lai — dùng Hẹn giờ");
+  return iso;
+}
+
+export async function publishBai(env: Env, id: string, actor: string, publishedAt?: unknown): Promise<Article> {
   const bai = await layBai(env, id);
   nemNeuLoi(validatePublish(bai, tuyChonValidate(env)), "Chưa publish được bài");
   await kiemTraSlugTrung(env, bai.slug, id);
+  const bayGio = new Date().toISOString();
+  const ngayGoc = ngayDangGoc(bai, publishedAt, bayGio);
   await backupBai(env, bai);
 
-  const bayGio = new Date().toISOString();
   // Đổi slug của bài đang public: slug cũ chuyển thành redirect 301 về slug mới.
   const slugCu = bai.publicSlug && bai.publicSlug !== bai.slug ? bai.publicSlug : null;
   const oldSlugs = [...new Set([...bai.oldSlugs, ...(slugCu ? [slugCu] : [])])].filter((s) => s !== bai.slug);
@@ -169,8 +181,9 @@ export async function publishBai(env: Env, id: string, actor: string): Promise<A
     oldSlugs,
     scheduledAt: null,
     lastError: null,
-    publishedAt: bai.publishedAt ?? bayGio,
-    updatedAt: bayGio,
+    publishedAt: ngayGoc ?? bai.publishedAt ?? bayGio,
+    // Bài giữ ngày gốc: chưa sửa gì sau ngày đó, nên dateModified = ngày đăng (trang không hiện "cập nhật").
+    updatedAt: ngayGoc ?? bayGio,
     lastRenderedAt: bayGio,
     revision: bai.revision + 1,
     updatedBy: actor,
