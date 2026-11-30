@@ -1,0 +1,87 @@
+/* Nút chuyển cách xếp: Thứ tự Văn Vương / Bảng Bát Quái 8×8 */
+.cach-xep {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+  width: fit-content;
+  margin: 0 auto 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cach-xep-nut {
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  background: var(--bg);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cach-xep-nut.dang-chon {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Bảng 8×8 + 1 hàng và 1 cột tiêu đề quẻ đơn */
+.bang-bat-quai-cuon {
+  width: 100%;
+}
+
+.bang-bat-quai {
+  display: grid;
+  grid-template-columns: minmax(48px, 0.7fr) repeat(8, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.bq-tieu-de,
+.bq-goc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.2;
+}
+
+.bq-tieu-de strong {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.bq-goc {
+  font-size: 0.65rem;
+}
+
+/* Ô lấp đầy chiều cao hàng để các ô cùng hàng cao bằng nhau */
+.bq-o {
+  display: flex;
+}
+
+.bq-o > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.bq-ghi-chu {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+/* Màn hình hẹp: giữ đủ 9 cột, cuộn ngang trong khung bảng thay vì bẻ hàng */
+@media (max-width: 640px) {
+  .bang-bat-quai-cuon {
+    overflow-x: auto;
+  }
+
+  .bang-bat-quai {
+    grid-template-columns: 44px repeat(8, 64px);
+    width: max-content;
+  }
+}

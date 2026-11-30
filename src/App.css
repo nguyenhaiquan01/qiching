@@ -959,3 +959,11 @@ table.bang-ket-qua th {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Bảng Bát Quái 8×8 ở trang 64 quẻ (xem components/BangBatQuai.tsx): ô quẻ phải cao bằng
+ * nhau theo hàng */
+.bang-64-que .the-que-hover-boc,
+.bang-64-que .the-que-hover-trigger,
+.bang-64-que .the-que {
+  height: 100%;
+}

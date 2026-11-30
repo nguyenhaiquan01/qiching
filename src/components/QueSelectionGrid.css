@@ -234,3 +234,21 @@
     font-size: 1.1rem;
   }
 }
+
+/* Trong bảng 8×8 ô quẻ phải cao bằng nhau theo hàng (xem BangBatQuai.css) */
+.bang-bat-quai .grid-button-hover-boc,
+.bang-bat-quai .grid-button-hover-trigger,
+.bang-bat-quai .grid-button {
+  height: 100%;
+}
+
+/* `.que-grid` mặc định 8 cột, nhưng bảng Bát Quái cần thêm cột tiêu đề */
+.que-grid.bang-bat-quai {
+  grid-template-columns: minmax(48px, 0.7fr) repeat(8, 1fr);
+}
+
+@media (max-width: 640px) {
+  .que-grid.bang-bat-quai {
+    grid-template-columns: 44px repeat(8, 64px);
+  }
+}

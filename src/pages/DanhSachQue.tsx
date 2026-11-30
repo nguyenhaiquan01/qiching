@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { BangBatQuai, ChonCachXep } from "../components/BangBatQuai";
 import { BoLocMucNoiDung } from "../components/BoLocMucNoiDung";
 import { HinhQue } from "../components/HinhQue";
 import { HoverInfo } from "../components/HoverInfo";
 import type { NoiDungQueRow } from "../core/data/noiDungQue";
+import { useCachXep, vietHoaChuDau } from "../ui/batQuai";
 import { duongDanQue } from "../ui/duongDan";
 import { docMucAnDaLuu, hienKhoi, luuMucAn, type MucNoiDung } from "../ui/mucNoiDungQue";
 
@@ -33,45 +35,86 @@ export function DanhSachQue({ danhSach }: { danhSach: NoiDungQueRow[] }) {
     });
   }
 
+  const [cachXep, doiCachXep] = useCachXep();
+
   const hienYNghiaChinh = hienKhoi(mucAn, "y-nghia-chinh");
   const hienThoanTu = hienKhoi(mucAn, "thoan-tu");
+  const hienMuc = { hienYNghiaChinh, hienThoanTu };
 
   return (
     <div className="the">
       <h2>64 Quẻ Kinh Dịch</h2>
       <BoLocMucNoiDung mucAn={mucAn} onDoi={doiMuc} />
-      <div className="luoi-64-que">
-        {danhSach.map((q) => (
-          <HoverInfo
-            key={q.tenQueChuan}
-            wrapperClassName="the-que-hover-boc"
-            triggerClassName="the-que-hover-trigger"
-            trigger={
-              <Link className="the-que" to={duongDanQue(q)}>
-                <HinhQue queThuong={q.queThuong} queHa={q.queHa} cachDong="gon" />
-                <div>
-                  <div className="the-que-so">Quẻ {q.soThuTu}</div>
-                  <div className="the-que-ten">{q.tenQue}</div>
-                </div>
-              </Link>
-            }
-          >
-            {hienYNghiaChinh && (
-              <>
-                <h4>Giải nghĩa</h4>
-                <p>{q.giaiNghia}</p>
-              </>
-            )}
-            {hienThoanTu && (
-              <>
-                <h4>Thoán Từ</h4>
-                {q.thoanTu.hanTu && <p className="han-tu">{q.thoanTu.hanTu}</p>}
-                <p>{q.thoanTu.dich}</p>
-              </>
-            )}
-          </HoverInfo>
-        ))}
-      </div>
+      <ChonCachXep cachXep={cachXep} onDoi={doiCachXep} />
+      {cachXep === "van-vuong" ? (
+        <div className="luoi-64-que">
+          {danhSach.map((q) => (
+            <OQue key={q.tenQueChuan} q={q} so={`Quẻ ${q.soThuTu}`} ten={q.tenQue} {...hienMuc} />
+          ))}
+        </div>
+      ) : (
+        <BangBatQuai
+          className="bang-64-que"
+          danhSach={danhSach}
+          renderO={(q, viTri) => (
+            <OQue
+              q={q}
+              so={String(viTri)}
+              ten={vietHoaChuDau(q.tenQueChuan)}
+              ghiChu={`Quẻ ${q.soThuTu}`}
+              {...hienMuc}
+            />
+          )}
+        />
+      )}
     </div>
+  );
+}
+
+/** Một ô quẻ: link sang trang chi tiết, rê chuột xem nhanh Giải nghĩa + Thoán Từ. */
+function OQue({
+  q,
+  so,
+  ten,
+  ghiChu,
+  hienYNghiaChinh,
+  hienThoanTu,
+}: {
+  q: NoiDungQueRow;
+  so: string;
+  ten: string;
+  ghiChu?: string;
+  hienYNghiaChinh: boolean;
+  hienThoanTu: boolean;
+}) {
+  return (
+    <HoverInfo
+      wrapperClassName="the-que-hover-boc"
+      triggerClassName="the-que-hover-trigger"
+      trigger={
+        <Link className="the-que" to={duongDanQue(q)}>
+          <HinhQue queThuong={q.queThuong} queHa={q.queHa} cachDong="gon" />
+          <div>
+            <div className="the-que-so">{so}</div>
+            <div className="the-que-ten">{ten}</div>
+            {ghiChu && <div className="bq-ghi-chu">{ghiChu}</div>}
+          </div>
+        </Link>
+      }
+    >
+      {hienYNghiaChinh && (
+        <>
+          <h4>Giải nghĩa</h4>
+          <p>{q.giaiNghia}</p>
+        </>
+      )}
+      {hienThoanTu && (
+        <>
+          <h4>Thoán Từ</h4>
+          {q.thoanTu.hanTu && <p className="han-tu">{q.thoanTu.hanTu}</p>}
+          <p>{q.thoanTu.dich}</p>
+        </>
+      )}
+    </HoverInfo>
   );
 }

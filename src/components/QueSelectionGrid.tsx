@@ -1,4 +1,6 @@
 import React, { useMemo } from "react";
+import { BangBatQuai, ChonCachXep } from "./BangBatQuai";
+import { useCachXep, vietHoaChuDau } from "../ui/batQuai";
 import { HinhQue } from "./HinhQue";
 import { HoverInfo } from "./HoverInfo";
 import { NOI_DUNG_QUE } from "../core/data/noiDungQue";
@@ -36,12 +38,57 @@ export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
     return NOI_DUNG_QUE.map((que) => ({
       soThuTu: que.soThuTu,
       tenQue: que.tenQue,
+      tenQueChuan: que.tenQueChuan,
       queThuong: que.queThuong,
       queHa: que.queHa,
       isSelected: selectedQueNumbers.has(que.soThuTu),
       phanBoiChau: phanBoiChauTheoSo.get(que.soThuTu),
     }));
   }, [selectedQueNumbers, phanBoiChauTheoSo]);
+
+  const [cachXep, doiCachXep] = useCachXep();
+
+  const renderO = (
+    item: (typeof gridItems)[number],
+    soHienThi: number,
+    tenHienThi: string,
+    ghiChu?: string,
+  ) => (
+    <HoverInfo
+      wrapperClassName="grid-button-hover-boc"
+      triggerClassName="grid-button-hover-trigger"
+      trigger={
+        <button
+          className={`grid-button ${item.isSelected ? "selected" : ""}`}
+          onClick={() => onToggleQue(item.soThuTu)}
+          title={item.tenQue}
+        >
+          <div className="grid-number">{soHienThi}</div>
+
+          <HinhQue queThuong={item.queThuong} queHa={item.queHa} cachDong="gon" />
+
+          <div className="grid-name">{tenHienThi}</div>
+          {ghiChu && <div className="bq-ghi-chu">{ghiChu}</div>}
+        </button>
+      }
+    >
+      {item.phanBoiChau && (
+        <>
+          <h4>Soán Từ</h4>
+          {item.phanBoiChau.soanTu.hanTu && (
+            <p className="han-tu">{item.phanBoiChau.soanTu.hanTu}</p>
+          )}
+          <p>{item.phanBoiChau.soanTu.hanViet}</p>
+
+          <h4>Đại Tượng Truyện</h4>
+          {item.phanBoiChau.daiTuongTruyen.hanTu && (
+            <p className="han-tu">{item.phanBoiChau.daiTuongTruyen.hanTu}</p>
+          )}
+          <p>{item.phanBoiChau.daiTuongTruyen.hanViet}</p>
+        </>
+      )}
+    </HoverInfo>
+  );
 
   const handleRandomClick = (count: number) => {
     if (count > 64) count = 64;
@@ -78,48 +125,29 @@ export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
         </button>
       </div>
 
-      {/* Grid 8x8 */}
-      <div className="grid-container">
-        <div className="que-grid">
-          {gridItems.map((item) => (
-            <div key={item.soThuTu} className="grid-item">
-              <HoverInfo
-                wrapperClassName="grid-button-hover-boc"
-                triggerClassName="grid-button-hover-trigger"
-                trigger={
-                  <button
-                    className={`grid-button ${item.isSelected ? "selected" : ""}`}
-                    onClick={() => onToggleQue(item.soThuTu)}
-                    title={item.tenQue}
-                  >
-                    <div className="grid-number">{item.soThuTu}</div>
+      <ChonCachXep cachXep={cachXep} onDoi={doiCachXep} />
 
-                    <HinhQue queThuong={item.queThuong} queHa={item.queHa} cachDong="gon" />
-
-                    <div className="grid-name">{item.tenQue}</div>
-                  </button>
-                }
-              >
-                {item.phanBoiChau && (
-                  <>
-                    <h4>Soán Từ</h4>
-                    {item.phanBoiChau.soanTu.hanTu && (
-                      <p className="han-tu">{item.phanBoiChau.soanTu.hanTu}</p>
-                    )}
-                    <p>{item.phanBoiChau.soanTu.hanViet}</p>
-
-                    <h4>Đại Tượng Truyện</h4>
-                    {item.phanBoiChau.daiTuongTruyen.hanTu && (
-                      <p className="han-tu">{item.phanBoiChau.daiTuongTruyen.hanTu}</p>
-                    )}
-                    <p>{item.phanBoiChau.daiTuongTruyen.hanViet}</p>
-                  </>
-                )}
-              </HoverInfo>
-            </div>
-          ))}
+      {cachXep === "van-vuong" ? (
+        <div className="grid-container">
+          <div className="que-grid">
+            {gridItems.map((item) => (
+              <div key={item.soThuTu} className="grid-item">
+                {renderO(item, item.soThuTu, item.tenQue)}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="grid-container">
+          <BangBatQuai
+            className="que-grid"
+            danhSach={gridItems}
+            renderO={(item, viTri) =>
+              renderO(item, viTri, vietHoaChuDau(item.tenQueChuan), `Quẻ ${item.soThuTu}`)
+            }
+          />
+        </div>
+      )}
 
       {/* Stats */}
       <div className="selection-stats">
