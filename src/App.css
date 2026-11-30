@@ -967,3 +967,12 @@ table.bang-ket-qua th {
 .bang-64-que .the-que {
   height: 100%;
 }
+
+/* Dòng nhỏ ghi bản diễn giải ở đầu bảng rê chuột trang 64 quẻ */
+.re-nguon {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

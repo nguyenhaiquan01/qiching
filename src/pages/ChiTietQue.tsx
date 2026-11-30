@@ -9,14 +9,7 @@ import type { NoiDungQuePhanBoiChauRow } from "../core/data/noiDungQuePhanBoiCha
 import { duongDanQue, duongDanQueTheoPhim } from "../ui/duongDan";
 import { docBanPhanBoiChauNhung } from "../ui/duLieuNhung";
 import { docMucAnDaLuu, hienKhoi, luuMucAn, type MucNoiDung } from "../ui/mucNoiDungQue";
-
-type NguonDichGia = "nguyen-hien-le" | "ngo-tat-to" | "phan-boi-chau";
-
-const NHAN_NGUON: Record<NguonDichGia, string> = {
-  "nguyen-hien-le": "Nguyễn Hiến Lê",
-  "ngo-tat-to": "Ngô Tất Tố",
-  "phan-boi-chau": "Phan Bội Châu",
-};
+import { NHAN_NGUON, docNguonDaLuu, luuNguon, type NguonDichGia } from "../ui/nguonDichGia";
 
 /** Helper để render CardContent hoặc string (nội dung cũ) */
 function renderCardContentOrString(content: CardContent | string): string {
@@ -34,21 +27,6 @@ const NHAN_NGUON_TAC_PHAM: Record<NguonDichGia, string> = {
   "ngo-tat-to": "Kinh Dịch Trọn Bộ - Tác giả: Ngô Tất Tố",
   "phan-boi-chau": "Quốc Văn Chu Dịch Diễn Giải - Tác giả: Sào Nam Phan Bội Châu",
 };
-
-const KHOA_NGUON_DA_LUU = "qiching-nguon-dich-gia";
-
-/** Đọc lựa chọn dịch giả đã lưu (nếu có) — dùng làm state khởi tạo để tải đúng bản đã chọn
- * ngay từ đầu thay vì luôn mặc định Nguyễn Hiến Lê rồi mới lazy-load lại
- * (xem legacy/project-brain/11-ke-hoach-ban-dich-ngo-tat-to-phan-boi-chau.md mục 5.4). */
-function docNguonDaLuu(): NguonDichGia {
-  try {
-    const v = localStorage.getItem(KHOA_NGUON_DA_LUU);
-    if (v === "ngo-tat-to" || v === "phan-boi-chau") return v;
-  } catch {
-    // localStorage có thể bị chặn (chế độ riêng tư) — bỏ qua, dùng mặc định.
-  }
-  return "nguyen-hien-le";
-}
 
 /** Một "mệnh đề" LỜI KINH + GIẢI NGHĨA của bản Ngô Tất Tố. */
 function KhoiMenhDeNgoTatTo({ md }: { md: MenhDeNgoTatTo }) {
@@ -133,12 +111,7 @@ export function ChiTietQue({
 
   function doiNguon(n: NguonDichGia) {
     setNguon(n);
-    try {
-      localStorage.setItem(KHOA_NGUON_DA_LUU, n);
-    } catch {
-      // không lưu được (chế độ riêng tư) — vẫn đổi hiển thị bình thường, chỉ không nhớ được
-      // cho lần ghé sau.
-    }
+    luuNguon(n);
   }
 
   function doiMuc(id: MucNoiDung) {
