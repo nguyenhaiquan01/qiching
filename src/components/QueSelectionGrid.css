@@ -1,254 +1,155 @@
-/* QueSelectionGrid Styles */
+/* QueSelectionGrid — cùng ngôn ngữ thiết kế với lưới trang "64 Quẻ Kinh Dịch" (App.css
+ * `.luoi-64-que`/`.the-que`, BangBatQuai.css): chip chọn nhanh, ô nền sáng viền mảnh. */
 
 .que-selection-grid {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 12px;
 }
 
-/* Quick Actions */
 .quick-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-content: center;
+  align-items: center;
 }
 
-.quick-btn {
-  padding: 0.6rem 1.2rem;
-  font-size: 0.9rem;
-  white-space: nowrap;
+.selection-stats {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--text-dim);
 }
 
-.que-selection-grid .quick-btn.random {
-  border-color: var(--warning);
-  color: var(--warning);
+.selection-stats strong {
+  color: var(--accent);
+  font-size: 1rem;
 }
 
-.que-selection-grid .quick-btn.all {
-  border-color: var(--success);
-  color: var(--success);
-}
-
-.que-selection-grid .quick-btn.clear {
-  border-color: var(--danger);
-  color: var(--danger);
-}
-
-/* Grid Container */
-.grid-container {
-  display: flex;
-  justify-content: center;
-  padding: 1rem 0;
-}
-
+/* Lưới Văn Vương: 8 cột như `.luoi-64-que` */
 .que-grid {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  grid-auto-rows: auto;
-  gap: 0.75rem;
-  padding: 1rem;
-  background: var(--bg);
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  width: 100%;
+  gap: 8px;
 }
 
-/* Grid Item — stretch để lấp đầy ô lưới, cho `.grid-button` co theo đúng bề rộng cột thay vì
- * giữ width cố định (width cố định trước đây buộc mỗi cột tối thiểu bằng đúng width đó, khiến
- * `.que-grid` tràn rộng hơn khung chứa `.hoc-ghi-nho` (max-width: 800px) và phải cuộn ngang mới
- * thấy hết các quẻ ở đầu/cuối hàng). */
-.grid-item {
+.grid-item,
+.bang-bat-quai .bq-o {
   display: flex;
+  min-width: 0;
 }
 
-/* Bọc rê-chuột (xem HoverInfo.tsx) cần lấp đầy ô lưới như `.grid-button` trước đây — mặc định
- * `.hover-boc`/`.hover-trigger` là inline-block/inline nên co theo nội dung nếu không ép rộng.
- * Trigger ở đây là cả ô thẻ (không phải một đoạn chữ) nên cũng bỏ gạch chân chấm mặc định của
- * `.hover-trigger`, giống cách `.the-que-hover-trigger` làm ở lưới 64 quẻ. */
+/* Bọc rê chuột (HoverInfo) lấp đầy ô để các ô cùng hàng cao bằng nhau */
 .grid-button-hover-boc,
 .grid-button-hover-trigger {
   display: block;
   width: 100%;
+  height: 100%;
   text-decoration: none;
 }
 
+/* Ô quẻ — giống `.the-que`; quẻ chưa chọn nhạt đi, quẻ đã chọn viền màu nhấn + dấu ✓ */
 .grid-button {
+  position: relative;
   width: 100%;
-  min-height: 100px;
-  padding: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px;
   border: 1px solid var(--border);
-  background: var(--bg);
   border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  gap: 3px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
+  justify-content: space-between;
+  gap: 6px;
+  text-align: center;
+  opacity: 0.5;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 
 .grid-button:hover {
   border-color: var(--accent);
+  opacity: 1;
 }
 
 .grid-button.selected {
-  border-color: var(--accent);
-  background: var(--bg-elevated);
-}
-
-.grid-button.selected:hover {
+  opacity: 1;
   border-color: var(--accent);
 }
 
-.grid-number {
-  font-size: 1rem;
+.grid-dau-chon {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--text-dim);
+  color: var(--accent);
+}
+
+/* Chừa chỗ hai bên cho dấu ✓ ở góc phải để tên quẻ dài không bị đè (đệm đều hai bên để
+ * tên vẫn nằm giữa ô) */
+.grid-dau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 0 12px;
 }
 
 .grid-name {
-  font-size: 0.7rem;
-  color: var(--text);
-  text-align: center;
-  line-height: 1.2;
-}
-
-.grid-button.selected .grid-name {
-  color: var(--accent);
   font-weight: 600;
+  font-size: 0.72rem;
+  line-height: 1.25;
 }
 
-/* Selection Stats */
-.selection-stats {
-  text-align: center;
-  padding: 1rem;
-  background: var(--bg);
-  border-radius: 8px;
-  border: 1px solid var(--accent);
-}
-
-.selection-stats .stat-label {
-  font-size: 0.95rem;
-  font-weight: 600;
+.grid-name .grid-number {
   color: var(--text-dim);
-}
-
-.selection-stats .stat-value {
-  margin-left: 0.5rem;
-  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--accent);
 }
 
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .que-grid {
-    gap: 0.6rem;
-    padding: 0.8rem;
-  }
-
-  .grid-button {
-    min-height: 85px;
-    font-size: 0.8rem;
-  }
-
-  .grid-number {
-    font-size: 0.95rem;
-  }
-
-  .grid-name {
-    font-size: 0.65rem;
-  }
+/* Cuối ô: Soán Từ / lời "quân tử dĩ …" của Đại Tượng Truyện */
+.grid-day {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
-@media (max-width: 768px) {
-  .que-grid {
-    grid-template-columns: repeat(8, 1fr);
-    gap: 0.5rem;
-    padding: 0.6rem;
-  }
-
-  .grid-button {
-    min-height: 70px;
-    gap: 2px;
-    font-size: 0.7rem;
-  }
-
-  .grid-number {
-    font-size: 0.85rem;
-  }
-
-  .grid-name {
-    font-size: 0.6rem;
-  }
-
-  .quick-actions {
-    gap: 0.5rem;
-  }
-
-  .quick-btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-  }
+.grid-cuoi {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  line-height: 1.3;
+  border-top: 1px dashed var(--border);
+  padding-top: 3px;
 }
 
-@media (max-width: 640px) {
+.grid-quan-tu {
+  font-style: italic;
+}
+
+.grid-soan-tu + .grid-quan-tu {
+  border-top-style: dotted;
+}
+
+.grid-cuoi-nhan {
+  font-style: normal;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
   .que-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 0.4rem;
-    padding: 0.5rem;
   }
 
-  .grid-button {
-    min-height: 55px;
-    gap: 2px;
-    font-size: 0.65rem;
-    padding: 4px;
-  }
-
-  .grid-number {
-    font-size: 0.75rem;
-  }
-
-  .grid-name {
-    font-size: 0.55rem;
-  }
-
-  .quick-actions {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .quick-btn {
+  .selection-stats {
+    margin-left: 0;
     width: 100%;
-    padding: 0.6rem 1rem;
-    font-size: 0.9rem;
-  }
-
-  .selection-stats .stat-value {
-    font-size: 1.1rem;
   }
 }
 
-/* Trong bảng 8×8 ô quẻ phải cao bằng nhau theo hàng (xem BangBatQuai.css) */
-.bang-bat-quai .grid-button-hover-boc,
-.bang-bat-quai .grid-button-hover-trigger,
-.bang-bat-quai .grid-button {
-  height: 100%;
-}
-
-/* `.que-grid` mặc định 8 cột, nhưng bảng Bát Quái cần thêm cột tiêu đề */
-.que-grid.bang-bat-quai {
-  grid-template-columns: minmax(48px, 0.7fr) repeat(8, 1fr);
-}
-
-@media (max-width: 640px) {
-  .que-grid.bang-bat-quai {
-    grid-template-columns: 44px repeat(8, 64px);
+@media (max-width: 420px) {
+  .que-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

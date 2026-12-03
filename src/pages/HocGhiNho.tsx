@@ -168,77 +168,62 @@ export const HocGhiNho: React.FC = () => {
   if (!sessionStarted) {
     const totalCards = selectedQueNumbers.size * (Number(includeSoanTu) + Number(includeDaiTuong));
     
+    const loaiNoiDung = [
+      { nhan: "Soán Từ", moTa: "Dịch và giảng thích tên quẻ", bat: includeSoanTu, doi: setIncludeSoanTu },
+      { nhan: "Đại Tượng Truyện", moTa: "Dịch và giảng thích hình tượng quẻ", bat: includeDaiTuong, doi: setIncludeDaiTuong },
+    ];
+
+    // Cùng bố cục với trang "64 Quẻ Kinh Dịch": một thẻ `.the` ngoài, các khối con là `.the`
+    // có tiêu đề chữ hoa nhỏ, chọn bằng chip — và trải hết bề rộng để bảng 8×8 rộng rãi.
     return (
-      <div className="hoc-ghi-nho selection-screen">
-        <div className="hnh-header">
-          <h1>🧠 Học Ghi Nhớ Kinh Dịch</h1>
-          <p className="subtitle">
-            Chọn nội dung & quẻ bạn muốn học
-          </p>
-        </div>
+      <div className="the hoc-chon">
+        <h2>Học ghi nhớ Kinh Dịch</h2>
+        <p className="giai-thich hoc-chon-mo-ta">
+          Chọn loại nội dung và các quẻ muốn học, rồi bấm Bắt đầu học.
+        </p>
 
-        {/* Content Type Selection */}
-        <div className="content-type-selection">
-          <h3>📋 Loại nội dung:</h3>
-          <div className="selection-container">
-            <div className="selection-box">
-              <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={includeSoanTu}
-                  onChange={(e) => setIncludeSoanTu(e.target.checked)}
-                />
-                <span className="checkbox-text">
-                  <strong>📜 Soán Từ</strong>
-                  <em>Dịch và giảng thích tên quẻ</em>
-                </span>
-              </label>
-            </div>
-
-            <div className="selection-box">
-              <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={includeDaiTuong}
-                  onChange={(e) => setIncludeDaiTuong(e.target.checked)}
-                />
-                <span className="checkbox-text">
-                  <strong>📖 Đại Tượng Truyện</strong>
-                  <em>Dịch và giảng thích hình tượng quẻ</em>
-                </span>
-              </label>
-            </div>
+        <div className="the">
+          <h2>Loại nội dung</h2>
+          <div className="hang-chip" role="group" aria-label="Chọn loại nội dung muốn học">
+            {loaiNoiDung.map((l) => (
+              <button
+                key={l.nhan}
+                type="button"
+                className={`chip-loc${l.bat ? " dang-hien" : ""}`}
+                onClick={() => l.doi(!l.bat)}
+                aria-pressed={l.bat}
+                title={l.moTa}
+              >
+                <span className="chip-loc-cham" aria-hidden="true" />
+                {l.nhan}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Quẻ Selection */}
-        <div className="que-selection">
-          <h3>🎯 Chọn quẻ để học:</h3>
+        <div className="the">
+          <h2>Chọn quẻ để học</h2>
           <QueSelectionGrid
             selectedQueNumbers={selectedQueNumbers}
             onToggleQue={handleToggleQue}
             onSelectAll={handleSelectAllQue}
             onClearAll={handleClearAllQue}
             onRandomSelect={handleRandomSelectQue}
+            hienSoanTu={includeSoanTu}
+            hienDaiTuong={includeDaiTuong}
           />
         </div>
 
-        {/* Card Count */}
-        <div className="card-count">
-          <p>
+        <div className="hoc-bat-dau">
+          <span className="hoc-so-the">
             {totalCards > 0
               ? `${totalCards} thẻ (${selectedQueNumbers.size} quẻ × ${Number(includeSoanTu) + Number(includeDaiTuong)} loại)`
               : "Chọn ít nhất 1 quẻ & 1 loại nội dung"}
-          </p>
+          </span>
+          <button className="nut" onClick={handleStartSession} disabled={totalCards === 0}>
+            Bắt đầu học
+          </button>
         </div>
-
-        <button
-          className="start-button nut"
-          onClick={handleStartSession}
-          disabled={totalCards === 0}
-        >
-          🚀 Bắt đầu học
-        </button>
       </div>
     );
   }

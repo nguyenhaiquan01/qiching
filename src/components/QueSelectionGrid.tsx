@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { BangBatQuai, ChonCachXep } from "./BangBatQuai";
 import { useCachXep, vietHoaChuDau } from "../ui/batQuai";
+import { layLoiQuanTu } from "../ui/loiQuanTu";
 import { HinhQue } from "./HinhQue";
 import { HoverInfo } from "./HoverInfo";
 import { NOI_DUNG_QUE } from "../core/data/noiDungQue";
@@ -13,6 +14,10 @@ interface QueSelectionGridProps {
   onSelectAll: () => void;
   onClearAll: () => void;
   onRandomSelect: (count: number) => void;
+  /** Loại nội dung đang chọn học — quyết định dòng chữ ở cuối mỗi ô: Soán Từ (Hán Việt),
+   * lời "quân tử dĩ …" của Đại Tượng Truyện, hoặc cả hai. */
+  hienSoanTu?: boolean;
+  hienDaiTuong?: boolean;
 }
 
 export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
@@ -21,6 +26,8 @@ export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
   onSelectAll,
   onClearAll,
   onRandomSelect,
+  hienSoanTu = false,
+  hienDaiTuong = true,
 }) => {
   // Tra nội dung Hán tự/Hán dịch (Phan Bội Châu) theo `soThuTu` để hiện khi rê chuột — cùng
   // nguồn `NOI_DUNG_QUE_PHAN_BOI_CHAU` mà `LearnCard`/`HocGhiNho` dùng cho thẻ học.
@@ -43,6 +50,7 @@ export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
       queHa: que.queHa,
       isSelected: selectedQueNumbers.has(que.soThuTu),
       phanBoiChau: phanBoiChauTheoSo.get(que.soThuTu),
+      loiQuanTu: layLoiQuanTu(phanBoiChauTheoSo.get(que.soThuTu)?.daiTuongTruyen.hanViet),
     }));
   }, [selectedQueNumbers, phanBoiChauTheoSo]);
 
@@ -59,16 +67,38 @@ export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
       triggerClassName="grid-button-hover-trigger"
       trigger={
         <button
+          type="button"
           className={`grid-button ${item.isSelected ? "selected" : ""}`}
           onClick={() => onToggleQue(item.soThuTu)}
+          aria-pressed={item.isSelected}
           title={item.tenQue}
         >
-          <div className="grid-number">{soHienThi}</div>
+          <span className="grid-dau-chon" aria-hidden="true">{item.isSelected ? "✓" : ""}</span>
+          <div className="grid-dau">
+            <div className="grid-name">
+              <span className="grid-number">{soHienThi}</span> {tenHienThi}
+            </div>
+            {ghiChu && <div className="bq-ghi-chu">{ghiChu}</div>}
+          </div>
 
           <HinhQue queThuong={item.queThuong} queHa={item.queHa} cachDong="gon" />
 
-          <div className="grid-name">{tenHienThi}</div>
-          {ghiChu && <div className="bq-ghi-chu">{ghiChu}</div>}
+          {(hienSoanTu || hienDaiTuong) && (
+            <div className="grid-day">
+            {hienSoanTu && item.phanBoiChau?.soanTu.hanViet && (
+              <div className="grid-cuoi grid-soan-tu">
+                {hienDaiTuong && <span className="grid-cuoi-nhan">Soán: </span>}
+                {item.phanBoiChau.soanTu.hanViet}
+              </div>
+            )}
+            {hienDaiTuong && item.loiQuanTu && (
+              <div className="grid-cuoi grid-quan-tu">
+                {hienSoanTu && <span className="grid-cuoi-nhan">Tượng: </span>}
+                {item.loiQuanTu}
+              </div>
+            )}
+            </div>
+          )}
         </button>
       }
     >
@@ -97,63 +127,42 @@ export const QueSelectionGrid: React.FC<QueSelectionGridProps> = ({
 
   return (
     <div className="que-selection-grid">
-      {/* Quick Actions */}
-      <div className="quick-actions">
-        <button
-          className="quick-btn random nut phu"
-          onClick={() => handleRandomClick(5)}
-        >
-          🎲 Random 5
+      <div className="hang-chip quick-actions" role="group" aria-label="Chọn nhanh">
+        {[5, 10, 20].map((n) => (
+          <button key={n} type="button" className="chip-loc" onClick={() => handleRandomClick(n)}>
+            🎲 Ngẫu nhiên {n}
+          </button>
+        ))}
+        <button type="button" className="chip-loc" onClick={onSelectAll}>
+          Chọn tất cả 64
         </button>
-        <button
-          className="quick-btn random nut phu"
-          onClick={() => handleRandomClick(10)}
-        >
-          🎲 Random 10
+        <button type="button" className="chip-loc" onClick={onClearAll}>
+          Bỏ chọn tất cả
         </button>
-        <button
-          className="quick-btn random nut phu"
-          onClick={() => handleRandomClick(20)}
-        >
-          🎲 Random 20
-        </button>
-        <button className="quick-btn all nut phu" onClick={onSelectAll}>
-          ✅ Tất cả 64
-        </button>
-        <button className="quick-btn clear nut phu" onClick={onClearAll}>
-          ❌ Bỏ tất cả
-        </button>
+        <span className="selection-stats">
+          Đã chọn <strong>{selectedQueNumbers.size}</strong> / 64 quẻ
+        </span>
       </div>
 
       <ChonCachXep cachXep={cachXep} onDoi={doiCachXep} />
 
       {cachXep === "van-vuong" ? (
-        <div className="grid-container">
-          <div className="que-grid">
-            {gridItems.map((item) => (
-              <div key={item.soThuTu} className="grid-item">
-                {renderO(item, item.soThuTu, item.tenQue)}
-              </div>
-            ))}
-          </div>
+        <div className="que-grid">
+          {gridItems.map((item) => (
+            <div key={item.soThuTu} className="grid-item">
+              {renderO(item, item.soThuTu, item.tenQue)}
+            </div>
+          ))}
         </div>
       ) : (
-        <div className="grid-container">
-          <BangBatQuai
-            className="que-grid"
-            danhSach={gridItems}
-            renderO={(item, viTri) =>
-              renderO(item, viTri, vietHoaChuDau(item.tenQueChuan), `Quẻ ${item.soThuTu}`)
-            }
-          />
-        </div>
+        <BangBatQuai
+          className="que-grid-bq"
+          danhSach={gridItems}
+          renderO={(item, viTri) =>
+            renderO(item, viTri, vietHoaChuDau(item.tenQueChuan), `Quẻ ${item.soThuTu}`)
+          }
+        />
       )}
-
-      {/* Stats */}
-      <div className="selection-stats">
-        <span className="stat-label">Đã chọn:</span>
-        <span className="stat-value">{selectedQueNumbers.size} / 64 quẻ</span>
-      </div>
     </div>
   );
 };
